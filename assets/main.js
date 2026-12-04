@@ -97,8 +97,8 @@
       $("#about-body").innerHTML = `
         ${photoInHero ? "" : `<img class="about-photo" src="${esc(ab.photo)}" alt="${esc(ab.alt)}" width="800" height="1000" loading="lazy">`}
         <div class="about-text">
-          ${ab.showParagraphs === false ? "" : ab.paragraphs.map((t) => `<p>${esc(t)}</p>`).join("")}
-          <dl class="about-facts">${ab.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+          ${ab.showParagraphs === false ? "" : (ab.paragraphs || []).map((t) => `<p>${esc(t)}</p>`).join("")}
+          ${(ab.facts || []).length ? `<dl class="about-facts">${ab.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
         </div>`;
     }
 
@@ -182,6 +182,7 @@
     }
     const p = ALL[i];
     const next = ALL[(i + 1) % ALL.length];
+    const prev = ALL[(i - 1 + ALL.length) % ALL.length];
     const dev = p.kind === "development";
     document.title = `${p.title} | ${S.name}`;
 
@@ -273,7 +274,10 @@
               .join("")}</ul></div>` : ""}
           </aside>
         </div>
-        <div class="next"><a href="project.html?p=${esc(next.slug)}"><span>Next project</span><strong>${esc(next.title)}</strong></a></div>
+        <nav class="next" aria-label="More projects">
+          <a class="prev-link" href="project.html?p=${esc(prev.slug)}"><span>← Previous project</span><strong>${esc(prev.title)}</strong></a>
+          <a class="next-link" href="project.html?p=${esc(next.slug)}"><span>Next project →</span><strong>${esc(next.title)}</strong></a>
+        </nav>
       </div>`;
 
     // Lightbox
@@ -321,9 +325,14 @@
       </div></section>`;
   }
 
+  // A section that starts closed and opens with a click on its heading (the arrow turns).
+  const fold = (cls, title, hint, body) =>
+    `<details class="fold ${cls}"><summary><span class="fold-arrow" aria-hidden="true"></span><h3>${esc(title)}</h3>${hint ? `<span class="fold-hint">${esc(hint)}</span>` : ""}</summary><div class="fold-body">${body}</div></details>`;
+
   function aiPolicyBlock(a) {
     const lv = (n) => `<b class="ai-lv ai-lv-${n}">${n}</b>`;
-    return `<div class="ai-policy"><h3>AI Assessment chart</h3>
+    const count = a.groups.reduce((n, [, items]) => n + items.length, 0);
+    return fold("ai-policy", "AI Assessment chart", `An AI level for each of ${count} deliverables`, `
       <p>${esc(a.intro)}</p>
       ${a.branches ? `<p class="ai-branches">${esc(a.branches)}</p>` : ""}
       <ol class="ai-scale">${a.scale.map(([n, name, d]) => `<li>${lv(n)}<div><strong>${esc(name)}</strong><span>${esc(d)}</span></div></li>`).join("")}</ol>
@@ -334,7 +343,7 @@
         <div><h4>Approved tools</h4><p>${a.models.yes.map(esc).join(", ")}. Not approved: ${a.models.no.map(esc).join(", ")}.</p>
           <h4>Art stays private</h4><p>${esc(a.art)}</p></div>
         <div><h4>If someone breaks it</h4><dl>${a.consequences.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>
-      </div></div>`;
+      </div>`);
   }
 
   function skillBlock(s) {
@@ -353,9 +362,41 @@
       .map(([g, rows]) => `<tr class="raci-group"><th colspan="${r.roles.length + 1}" scope="rowgroup">${esc(g)}</th></tr>` +
         rows.map(([task, ...cells]) => `<tr><th scope="row">${esc(task)}</th>${cells.map((v, k) => `<td class="raci-${(v || "x").toLowerCase()}${mark(k)}">${esc(v)}</td>`).join("")}</tr>`).join(""))
       .join("");
-    return `<div class="raci"><h3>RACI chart</h3>
+    const tasks = r.groups.reduce((n, [, rows]) => n + rows.length, 0);
+    return fold("raci", "RACI chart", `Who owns each of ${tasks} deliverables`, `
       <p class="raci-key"><b class="raci-r">R</b> Responsible <b class="raci-a">A</b> Accountable <b class="raci-c">C</b> Consulted <b class="raci-i">I</b> Informed</p>
-      <div class="raci-scroll"><table><thead>${head}</thead><tbody>${body}</tbody></table></div></div>`;
+      <div class="raci-scroll"><table><thead>${head}</thead><tbody>${body}</tbody></table></div>`);
+  }
+
+  /* ---------- About page ---------- */
+  function renderAbout() {
+    const ab = S.about;
+    const root = $("#about-page");
+    if (!ab || !root) return;
+    const href = (u) => (u === "email" ? `mailto:${S.email}` : u === "linkedin" ? S.linkedin : u);
+    // Each entry: [question, paragraph, paragraph, ..., optional [[label, url], ...]]
+    const faq = (ab.faq || [])
+      .map(([q, ...rest]) => {
+        const links = Array.isArray(rest[rest.length - 1]) ? rest.pop() : null;
+        return [q, rest, links];
+      })
+      .map(([q, paras, links]) => `<details class="fold faq-item"><summary><span class="fold-arrow" aria-hidden="true"></span><h3>${esc(q)}</h3></summary>
+        <div class="fold-body">${paras.map((t) => `<p>${esc(t)}</p>`).join("")}${links && links.length
+          ? `<p class="faq-links">${links.map(([t, u]) => `<a href="${esc(href(u))}"${/^https?:/.test(href(u)) ? ' target="_blank" rel="noopener"' : ""}>${esc(t)}</a>`).join("")}</p>`
+          : ""}</div></details>`)
+      .join("");
+    root.innerHTML = `
+      <div class="wrap about-page">
+        <h1>About me</h1>
+        <div class="about">
+          <img class="about-photo" src="${esc(ab.photo)}" alt="${esc(ab.alt)}" width="800" height="1000">
+          <div class="about-text">
+            ${(ab.paragraphs || []).map((t) => `<p>${esc(t)}</p>`).join("")}
+            ${(ab.facts || []).length ? `<dl class="about-facts">${ab.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
+          </div>
+        </div>
+        ${faq ? `<section class="faq" aria-labelledby="faq-title"><h2 class="section-title" id="faq-title">Questions and answers</h2>${faq}</section>` : ""}
+      </div>`;
   }
 
   /* ---------- Résumé ---------- */
@@ -369,8 +410,8 @@
             <a class="btn btn-primary" href="${pdf}" download>Download PDF</a>
             <a class="btn" href="${pdf}" target="_blank" rel="noopener">Open in a new tab</a>
           </div>
-          <h2>Highlights</h2>
-          <ul class="did">${(S.resumeHighlights || []).map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
+          ${S.showResumeHighlights === false || !(S.resumeHighlights || []).length ? "" : `<h2>Highlights</h2>
+          <ul class="did">${S.resumeHighlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>`}
         </div>
         <object class="resume-pdf" data="${pdf}#view=FitH" type="application/pdf" aria-label="Résumé PDF">
           <p class="resume-fallback">Your browser can't show the PDF here. <a href="${pdf}">Open the résumé</a>.</p>
@@ -437,6 +478,7 @@
   renderBadges();
   initCube();
   if (document.body.dataset.page === "resume") renderResume();
+  if (document.body.dataset.page === "about") renderAbout();
   if (document.body.dataset.page === "home") renderHome();
   if (document.body.dataset.page === "project") renderProject();
 })();

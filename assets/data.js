@@ -9,7 +9,7 @@ window.SITE = {
   name: "Davis Mesmer",
   headline: "Davis Mesmer",
   intro:
-    "I'm a Producer in the Master of Entertainment Arts and Engineering program at the University of Utah, and before that I was a Software Engineer at CarMax.",
+    "I'm a Producer in the Master of Entertainment Arts and Engineering program at the University of Utah. I also have experience as a Software Engineer at CarMax.",
   // Anything left empty is hidden.
   email: "gogreenmesmer@hotmail.com",
   linkedin: "https://www.linkedin.com/in/davis-mesmer/",
@@ -36,6 +36,7 @@ window.SITE = {
     },
   ],
   // Shown on the résumé page next to the PDF.
+  showResumeHighlights: false, // set to true to show the list below on the résumé page again
   resumeHighlights: [
     "Master of Entertainment Arts and Engineering, University of Utah (Producer Track, expected graduation 2028)",
     "Producer, Oto: cut average task lead time by 15% over two sprints",
@@ -70,23 +71,49 @@ window.SITE = {
     ],
   },
   // A one-line highlight under the skills, with a couple of photos.
-  // The About section on the home page. Edit freely: each paragraph is one string.
+  // About me. Shown on its own page (about.html). Edit freely: each paragraph is one string.
   about: {
     photo: "images/headshot.webp",
     alt: "Davis Mesmer",
-    show: false, // hides the whole About section and its nav links; set to true to bring it back
-    showParagraphs: false, // set to true to show the paragraphs below again
+    show: false, // the old About section on the home page; set to true to show it there too
+    showParagraphs: false, // home-page section only: the About page always shows the paragraphs
     paragraphs: [
-      "I'm a producer because I like making teams work. I believe that any team has what it takes to succeed with the right guidance. For me, producing is all about making individuals feel heard while encouraging people to do their best work.",
-      "I studied Computer Information Systems at James Madison University, then worked as a software engineer at CarMax, where I learned how much clear communication matters. I'm currently on the Production Track in the Masters of Entertainment Arts and Engineering program at the University of Utah, and working as a teaching assistant for Utah Games.",
-      "I've been making games since I was 13. Games is a huge passion of mine - having a emotional impact on the player is something I love. I think the best games are made when everyone is actively participating and passionate about the project.",
+      "Nice to meet you! I'm Davis, a Producer at the University of Utah Games. I'm also a Teaching Assistant here at the U. I love games - they are my passion and work. I also love programming and problem-solving for teams.",
+      "I became a Producer because I have the personality and ability to communicate and guide teams. One project that demonstrates this is during my undergraduate at James Madison University (JMU). During that time, I competed with a team of 12 in the Jackson-Rainey Business Plan Competition where I won 2nd overall. I've always had a caring, listening personality where I am attentive to my team's needs."
     ],
-    facts: [
-      ["Now", "Producer, MEAE at the University of Utah, graduating May 2028"],
-      ["Looking for", "I'm open to production roles and collaborations."],
-      ["Before", "Software Engineer, CarMax"],
-      ["Education", "B.B.A. in Computer Information Systems, James Madison University, cum laude"],
-      ["Off the clock", "Photography, starting businesses, and playing games"],
+    // Q&A at the bottom of the About page: [question, "paragraph", "another paragraph", ..., optional [[label, url], ...]].
+    // Separate every item with a comma, including between paragraphs and between entries.
+    faq: [
+      [
+        "In your eyes, what is the role of a producer?",
+        "The role of a producer is to help guide the team towards a common and achievable goal. Being a producer requires listening, attention, and positivity. A common misconception is that producers order other members to achieve their goals. Producers are really there to provide scaffolding for the team - to help them move through challenges and prioritize work. They are also there to support their team members.",
+      ],
+      [
+        "What kind of producer style do you gravitate towards?",
+        "I would say a mix of people and process production. I am good at communicating and working with others, even in difficult situations. For example, during the Peter Pan project, I had to resolve a conflict between our designer and my co-producer. Our designer had made some inappropriate comments to the co-producer which violated our social contract, and I had to give him a warning. I was calm and centered during the conversation.",
+        "On the process side, my experience as a Software Engineer has helped. I have created RACI charts and AI assessment tools to organize our team. On multiple projects I have stepped in and developed code for our team when needed. Teams appreciate my background and knowledge of software engineering that I bring to the team."
+      ],
+      [
+        "What was a time you faced a production failure or challenge and how did you learn from it?",
+        "One game project where I learned about the value of good production was during the GMTK's 2025 Game Jam. During that time, my team and I were developing a game to the theme 'Loop.' A challenge I faced during the project was a lack of clear direction for the project. Our team had a lot of ideas but not a solid framework for the game, which ended up half-baked.",
+        "I learned during this project that scope is so important to game design. If you create too lofty a scope, the game can topple over and end up a mess. It is better to start small with simple concepts and mechanics and work backwards. It is better to create a small game that is well polished than it is a big game with many problems."
+      ],
+      [
+        "How did you get into games?",
+        "I've always played games since I was young. I originally got into technology by pursuing Computer Information Systems as a degree during my undergraduate. I learned programming fundamentals and also how businesses are owned and operated. This led me to my role at CarMax.",
+        "During my time at CarMax, I wanted to do more with my technical knowledge. I started studying and developing games in Unity as part of several game jams I attended. It was during this time that I realized I wanted to turn game-making into a career."
+      ],
+      [
+        "What are your favorite games?",
+        "I love RPGs and Strategy games. My favorite game of all time is Pokémon Sapphire - a testament to my love and appreciation for the series. However, I have played a huge variety of games - AAA, AA, Indie. You can see some of my top favorite games below.",
+        "I also frequently play League of Legends currently and Teamfight Tactics. In TFT, I really enjoy the creativity afforded towards making comps and creating strong units. I was Plat 1 several seasons ago, and I'm hoping to grow my skill during Prismatic Tour."
+      ],
+      [
+        "Do you code as well?",
+        "I do - very frequently. I have multiple independent game projects I work on where I code and develop both with and without AI tools. I am fluent in understanding and making code for Unity and Unreal Engine Blueprints. You can see some projects below.",
+        [["Mousetrap", "project.html?p=mousetrap"], ["Terrarium", "project.html?p=terrarium"]],
+      ],
+
     ],
   },
   photography: {
@@ -125,7 +152,7 @@ window.SITE = {
 window.PROJECTS = [
   {
     slug: "peter-pan",
-    title: "Peter Pan Project",
+    title: "Peter Pan",
     featured: true,
     kind: "production",
     label: "Rhythm co-op on a volumetric display",
@@ -133,7 +160,7 @@ window.PROJECTS = [
     type: "Graduate project",
     role: "Co-Producer",
     roleSummary:
-      "Process producer for a 14-person team building a two-player rhythm game about Peter Pan and listening, for the Voxon VX2-XL volumetric display.",
+      "Managing a 14-person team building a two-player rhythm game about Peter Pan and listening, for the Voxon VX2-XL volumetric display.",
     start: "2026-10-20",
     end: "", // in progress
     due: "2026-12-08", // submission date: the schedule bar runs to here
@@ -190,13 +217,11 @@ window.PROJECTS = [
     video: "",
     awards: "",
     did: [
-      "Process producer: I own Jira, the RACI chart, the social contract, Discord, the AI policy and QA",
+      "I own Jira, the RACI chart, the social contract, Discord, the AI policy and QA",
       "Built a RACI chart covering all 14 people, from Unity work to documentation, playtests and equipment",
       "Wrote the team's AI Assessment chart, which sets how much AI is allowed for every deliverable",
-      "Turned that policy into a Claude Code skill that enforces it inside the Unity repo",
+      "Transformed AI policy into a Claude Code skill that enforces itself in Unity repository",
       "Wrote the social contract, including playtest dates that require a real build instead of play-in-editor",
-      "Share production with Madi, who leads standups, deadlines, the timeline and one-on-ones",
-      "Not building so far, but ready to support engineering in Unity and C# if the team needs it",
     ],
     milestones: [
       ["2026-10-20", "Project start"],
