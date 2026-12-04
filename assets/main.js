@@ -381,7 +381,13 @@
         return [q, rest, links];
       })
       .map(([q, paras, links]) => `<details class="fold faq-item"><summary><span class="fold-arrow" aria-hidden="true"></span><h3>${esc(q)}</h3></summary>
-        <div class="fold-body">${paras.map((t) => `<p>${esc(t)}</p>`).join("")}${links && links.length
+        <div class="fold-body">${paras
+          .map((t) => typeof t === "string"
+            ? `<p>${esc(t)}</p>`
+            : t && t.image
+              ? `<figure class="faq-figure"><a href="${esc(t.image)}" target="_blank" rel="noopener" title="Open full size"><img src="${esc(t.image)}" alt="${esc(t.alt || "")}" loading="lazy"${t.width ? ` width="${t.width}" height="${t.height}"` : ""}></a></figure>`
+              : "")
+          .join("")}${links && links.length
           ? `<p class="faq-links">${links.map(([t, u]) => `<a href="${esc(href(u))}"${/^https?:/.test(href(u)) ? ' target="_blank" rel="noopener"' : ""}>${esc(t)}</a>`).join("")}</p>`
           : ""}</div></details>`)
       .join("");

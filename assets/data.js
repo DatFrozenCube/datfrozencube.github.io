@@ -82,6 +82,7 @@ window.SITE = {
       "I became a Producer because I have the personality and ability to communicate and guide teams. One project that demonstrates this is during my undergraduate at James Madison University (JMU). During that time, I competed with a team of 12 in the Jackson-Rainey Business Plan Competition where I won 2nd overall. I've always had a caring, listening personality where I am attentive to my team's needs."
     ],
     // Q&A at the bottom of the About page: [question, "paragraph", "another paragraph", ..., optional [[label, url], ...]].
+    // An image can go between paragraphs: { image: "images/file.webp", width: 800, height: 600, alt: "what it shows" }.
     // Separate every item with a comma, including between paragraphs and between entries.
     faq: [
       [
@@ -106,6 +107,7 @@ window.SITE = {
       [
         "What are your favorite games?",
         "I love RPGs and Strategy games. My favorite game of all time is Pokémon Sapphire - a testament to my love and appreciation for the series. However, I have played a huge variety of games - AAA, AA, Indie. You can see some of my top favorite games below.",
+        { image: "images/my-9-games.webp", width: 800, height: 1234, alt: "My 9 Games, the nine games that shaped who I am: Pokémon Sapphire Version, Halo 2, Super Smash Bros. Ultimate, Minecraft: Java Edition, Overwatch, Call of Duty: Black Ops II, Pokémon Platinum Version, Cave Story+ and Super Mario Galaxy 2." },
         "I also frequently play League of Legends currently and Teamfight Tactics. In TFT, I really enjoy the creativity afforded towards making comps and creating strong units. I was Plat 1 several seasons ago, and I'm hoping to grow my skill during Prismatic Tour."
       ],
       [

@@ -497,6 +497,9 @@ p { margin: 0; }
 .faq-item .fold-body { padding: 0 0 18px 26px; }
 .faq-item .fold-body p { max-width: 68ch; color: var(--muted); }
 .faq-item .fold-body p + p { margin-top: 12px; }
+.faq-figure { margin: 14px 0; max-width: 420px; }
+.faq-figure a { display: block; border-radius: var(--radius-sm); overflow: hidden; cursor: zoom-in; }
+.faq-figure img { width: 100%; height: auto; }
 .faq-links { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px 18px; }
 .faq-links a { color: var(--blue); font-weight: 600; }
 .nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
