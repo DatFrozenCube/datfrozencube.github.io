@@ -41,7 +41,7 @@
   function renderHome() {
     $("#intro").textContent = S.intro;
     $("#headline").textContent = S.headline;
-    $("#hero-links").innerHTML = `<a class="btn btn-primary" href="#work">See the work</a>` + linkButtons().replace("btn btn-primary", "btn");
+    $("#hero-links").innerHTML = `<a class="btn btn-primary" href="#work">See the work</a><a class="btn" href="about.html">About me</a>` + linkButtons().replace("btn btn-primary", "btn");
     renderGantt();
 
     const featured = ALL.filter((p) => p.featured);
@@ -390,7 +390,7 @@
       <div class="wrap about-page">
         <h1>About me</h1>
         <div class="about">
-          <img class="about-photo" src="${esc(ab.photo)}" alt="${esc(ab.alt)}" width="800" height="1000">
+          <img class="about-photo" src="${esc(ab.photo)}" alt="${esc(ab.alt)}" width="${ab.photoWidth || 800}" height="${ab.photoHeight || 1000}" style="aspect-ratio:${ab.photoWidth || 800} / ${ab.photoHeight || 1000}">
           <div class="about-text">
             ${(ab.paragraphs || []).map((t) => `<p>${esc(t)}</p>`).join("")}
             ${(ab.facts || []).length ? `<dl class="about-facts">${ab.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}

@@ -73,8 +73,10 @@ window.SITE = {
   // A one-line highlight under the skills, with a couple of photos.
   // About me. Shown on its own page (about.html). Edit freely: each paragraph is one string.
   about: {
-    photo: "images/headshot.webp",
-    alt: "Davis Mesmer",
+    photo: "images/about-photo.webp",
+    photoWidth: 800,
+    photoHeight: 1067,
+    alt: "Davis Mesmer smiling in a green jacket and headphones, with a tabby cat",
     show: false, // the old About section on the home page; set to true to show it there too
     showParagraphs: false, // home-page section only: the About page always shows the paragraphs
     paragraphs: [
