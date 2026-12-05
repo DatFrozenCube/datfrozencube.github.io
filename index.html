@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=20261204b">
+  <link rel="stylesheet" href="assets/style.css?v=20261204c">
 </head>
 <body data-page="home">
   <a class="skip" href="#work">Skip to projects</a>
@@ -42,19 +42,24 @@
           </div>
           <img class="hero-photo" id="hero-photo" src="images/headshot.webp" alt="Davis Mesmer" width="800" height="1000" fetchpriority="high">
         </div>
+      </div>
+    </section>
 
-        <figure class="schedule" aria-labelledby="schedule-title">
-          <div class="schedule-head">
-            <h2 id="schedule-title">My Current Projects</h2>
-            <ul class="legend">
-              <li><i class="swatch k-production"></i>Producing or directing</li>
-              <li><i class="swatch k-development"></i>Building</li>
-              <li><i class="swatch k-both"></i>Both</li>
-            </ul>
+    <section class="section" id="skills">
+      <div class="wrap">
+        <h2 class="section-title">What I bring to a team</h2>
+        <div class="skills">
+          <div class="skill-col">
+            <h3>Producing</h3>
+            <p>Keeping scope honest and everyone unblocked.</p>
+            <ul id="skills-prod"></ul>
           </div>
-          <div class="gantt-scroll"><div class="gantt" id="gantt"></div></div>
-          <figcaption class="schedule-note">Select a project to open it. Faded bars are still in progress.<span class="mobile-only"> Scroll sideways to see the whole timeline.</span></figcaption>
-        </figure>
+          <div class="skill-col dev">
+            <h3>Building</h3>
+            <p>Hands in the engine when the build needs them.</p>
+            <ul id="skills-dev"></ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -86,22 +91,20 @@
       </div>
     </section>
 
-    <section class="section" id="skills">
+    <section class="section" id="timeline" aria-labelledby="schedule-title">
       <div class="wrap">
-        <h2 class="section-title">What I bring to a team</h2>
-        <div class="skills">
-          <div class="skill-col">
-            <h3>Producing</h3>
-            <p>Keeping scope honest and everyone unblocked.</p>
-            <ul id="skills-prod"></ul>
+        <h2 class="section-title" id="schedule-title">Recent projects</h2>
+        <figure class="schedule in-section">
+          <div class="schedule-head">
+            <ul class="legend">
+              <li><i class="swatch k-production"></i>Producing or directing</li>
+              <li><i class="swatch k-development"></i>Building</li>
+              <li><i class="swatch k-both"></i>Both</li>
+            </ul>
           </div>
-          <div class="skill-col dev">
-            <h3>Building</h3>
-            <p>Hands in the engine when the build needs them.</p>
-            <ul id="skills-dev"></ul>
-          </div>
-        </div>
-        <div class="photo-note" id="photo"></div>
+          <div class="gantt-scroll"><div class="gantt" id="gantt"></div></div>
+          <figcaption class="schedule-note">Select a project to open it. Faded bars are still in progress.<span class="mobile-only"> Scroll sideways to see the whole timeline.</span></figcaption>
+        </figure>
       </div>
     </section>
 
@@ -130,7 +133,7 @@
     </div>
   </footer>
 
-  <script src="assets/data.js?v=20261204b"></script>
-  <script src="assets/main.js?v=20261204b"></script>
+  <script src="assets/data.js?v=20261204c"></script>
+  <script src="assets/main.js?v=20261204c"></script>
 </body>
 </html>

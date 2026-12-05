@@ -83,6 +83,7 @@ window.SITE = {
     ],
     // Q&A at the bottom of the About page: [question, "paragraph", "another paragraph", ..., optional [[label, url], ...]].
     // An image can go between paragraphs: { image: "images/file.webp", width: 800, height: 600, alt: "what it shows" }.
+    // Several photos side by side: { gallery: [["images/a.webp", "what it shows"], ["images/b.webp", "what it shows"]] }.
     // Separate every item with a comma, including between paragraphs and between entries.
     faq: [
       [
@@ -111,17 +112,20 @@ window.SITE = {
         "I also frequently play League of Legends currently and Teamfight Tactics. In TFT, I really enjoy the creativity afforded towards making comps and creating strong units. I was Plat 1 several seasons ago, and I'm hoping to grow my skill during Prismatic Tour."
       ],
       [
+        "What hobbies do you have outside of games?",
+        "I read, work out, go on walks, bike, and most notably do photography. I love nature a lot, which is one of the reasons I chose Salt Lake City as my current home. You can see some of my photography below - I've been doing this hobby for over 10 years now.",
+        { gallery: [
+          ["images/photo-1.webp", "Landscape photograph by Davis Mesmer"],
+          ["images/photo-2.webp", "Landscape photograph by Davis Mesmer"],
+        ] },
+      ],
+      [
         "Do you code as well?",
         "I do - very frequently. I have multiple independent game projects I work on where I code and develop both with and without AI tools. I am fluent in understanding and making code for Unity and Unreal Engine Blueprints. You can see some projects below.",
         [["Mousetrap", "project.html?p=mousetrap"], ["Terrarium", "project.html?p=terrarium"]],
       ],
 
     ],
-  },
-  photography: {
-    title: "Photographer",
-    text: "I've been shooting landscapes since high school. That eye for framing and light is what I bring to camera systems and cutscenes, like the Spider Queen reveal in Terrarium.",
-    photos: ["images/photo-1.webp", "images/photo-2.webp"],
   },
   // Small code samples shown under the game projects.
   code: [

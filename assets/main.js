@@ -102,13 +102,6 @@
         </div>`;
     }
 
-    const ph = S.photography;
-    if (ph) {
-      $("#photo").innerHTML = `
-        <div class="photo-strip">${ph.photos.map((p) => `<img src="${esc(p)}" alt="Landscape photograph by Davis Mesmer">`).join("")}</div>
-        <div><h3>${esc(ph.title)}</h3><p>${esc(ph.text)}</p></div>`;
-    }
-
     $("#skills-prod").innerHTML = S.skills.production.map((s) => `<li>${esc(s)}</li>`).join("");
     $("#skills-dev").innerHTML = S.skills.development.map((s) => `<li>${esc(s)}</li>`).join("");
     $("#contact-links").innerHTML = linkButtons();
@@ -386,7 +379,9 @@
             ? `<p>${esc(t)}</p>`
             : t && t.image
               ? `<figure class="faq-figure"><a href="${esc(t.image)}" target="_blank" rel="noopener" title="Open full size"><img src="${esc(t.image)}" alt="${esc(t.alt || "")}" loading="lazy"${t.width ? ` width="${t.width}" height="${t.height}"` : ""}></a></figure>`
-              : "")
+              : t && t.gallery
+                ? `<div class="faq-gallery">${t.gallery.map(([src, alt]) => `<a href="${esc(src)}" target="_blank" rel="noopener" title="Open full size"><img src="${esc(src)}" alt="${esc(alt || "")}" loading="lazy"></a>`).join("")}</div>`
+                : "")
           .join("")}${links && links.length
           ? `<p class="faq-links">${links.map(([t, u]) => `<a href="${esc(href(u))}"${/^https?:/.test(href(u)) ? ' target="_blank" rel="noopener"' : ""}>${esc(t)}</a>`).join("")}</p>`
           : ""}</div></details>`)
